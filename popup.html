@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 280px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a2e;
+      color: #eaeaea;
+    }
+    
+    h1 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #00d9ff;
+    }
+    
+    .stat-box {
+      background: #16213e;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    
+    .stat-label {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 4px;
+    }
+    
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #00d9ff;
+    }
+    
+    .color-section {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    
+    .color-section label {
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    
+    .color-input-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+    }
+    
+    input[type="color"] {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      background: transparent;
+    }
+    
+    input[type="text"] {
+      flex: 1;
+      padding: 6px 8px;
+      border: 1px solid #333;
+      border-radius: 4px;
+      background: #16213e;
+      color: #eaeaea;
+      font-size: 13px;
+      font-family: monospace;
+    }
+    
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #00d9ff;
+    }
+    
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .btn-primary {
+      background: #00d9ff;
+      color: #1a1a2e;
+    }
+    
+    .btn-primary:hover {
+      background: #00b8d9;
+    }
+    
+    .btn-primary:disabled {
+      background: #555;
+      color: #888;
+      cursor: not-allowed;
+    }
+    
+    .btn-secondary {
+      background: #16213e;
+      color: #eaeaea;
+      margin-top: 8px;
+    }
+    
+    .btn-secondary:hover {
+      background: #1f2b47;
+    }
+    
+    .status {
+      font-size: 12px;
+      color: #888;
+      margin-top: 8px;
+      text-align: center;
+    }
+    
+    .status.success {
+      color: #4ade80;
+    }
+    
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+    }
+    
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #333;
+      border-radius: 24px;
+      transition: 0.2s;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #888;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    
+    .toggle input:checked + .slider {
+      background: #00d9ff;
+    }
+    
+    .toggle input:checked + .slider:before {
+      transform: translateX(20px);
+      background: #1a1a2e;
+    }
+  </style>
+</head>
+<body>
+  <h1>History Link Color</h1>
+  
+  <div class="toggle-row">
+    <span>啟用上色功能</span>
+    <label class="toggle">
+      <input type="checkbox" id="enableToggle" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+  
+  <div class="stat-box">
+    <div class="stat-label">已記錄的連結數</div>
+    <div class="stat-value" id="urlCount">-</div>
+  </div>
+  
+  <div class="color-section">
+    <label>連結顏色</label>
+    <div class="color-input-wrapper">
+      <input type="color" id="colorPicker" value="#808080">
+      <input type="text" id="colorInput" value="#808080" maxlength="7">
+    </div>
+  </div>
+  
+  <button class="btn-primary" id="syncBtn">同步 Chrome 歷史紀錄</button>
+  <button class="btn-secondary" id="optionsBtn">更多設定</button>
+  
+  <div class="status" id="status"></div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
