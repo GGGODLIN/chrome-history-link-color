@@ -136,6 +136,27 @@
       background: #b91c1c;
     }
     
+    .btn-secondary {
+      background: #16213e;
+      color: #eaeaea;
+    }
+    
+    .btn-secondary:hover {
+      background: #1f2b47;
+    }
+    
+    .btn-row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    
+    .btn-row-wrap button {
+      flex: 1;
+      min-width: calc(50% - 6px);
+    }
+    
     .status {
       margin-top: 16px;
       padding: 12px;
@@ -227,6 +248,11 @@
         <button class="btn-primary" id="syncBtn">立即同步</button>
         <button class="btn-danger" id="clearBtn">清除所有資料</button>
       </div>
+      <div class="btn-row-wrap">
+        <button class="btn-secondary" id="exportBtn">📦 匯出資料</button>
+        <button class="btn-secondary" id="importBtn">📥 匯入資料</button>
+      </div>
+      <input type="file" id="importFile" accept=".json" style="display: none;">
       <div class="status" id="status"></div>
     </div>
   </div>
